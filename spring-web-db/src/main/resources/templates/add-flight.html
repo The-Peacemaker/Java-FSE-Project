@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${flight.flightId == 0} ? 'Add Flight' : 'Edit Flight'">Add Flight</title>
+</head>
+<body>
+
+<h2 th:text="${flight.flightId == 0} ? 'Add Flight' : 'Edit Flight'">Add Flight</h2>
+
+<form th:action="@{/myflight/save}"
+      th:object="${flight}"
+      method="post">
+
+    Flight Id:
+    <input type="number"
+           th:field="*{flightId}" readonly>
+    <br><br>
+
+    Flight Name:
+    <input type="text"
+           th:field="*{flightName}">
+    <br><br>
+
+    Seating Capacity:
+    <input type="number"
+           th:field="*{seatingCapacity}">
+    <br><br>
+
+    Reservation Capacity:
+    <input type="number"
+           th:field="*{reservationCapacity}">
+    <br><br>
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>
+
+</body>
+</html>

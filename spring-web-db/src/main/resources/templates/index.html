@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Flights</title>
+</head>
+<body>
+
+<h2>Flight List</h2>
+
+
+
+<a th:href="@{/myflight/add}">Add Flight</a>
+
+<table border="1">
+    <tr>
+        <th>Flight ID</th>
+        <th>Flight Name</th>
+        <th>Seating Capacity</th>
+        <th>Reservation Capacity</th>
+        <th>Actions</th>
+    </tr>
+
+    <tr th:each="flight : ${flights}">
+        <td th:text="${flight.flightId}"></td>
+        <td th:text="${flight.flightName}"></td>
+        <td th:text="${flight.seatingCapacity}"></td>
+        <td th:text="${flight.reservationCapacity}"></td>
+        <td>
+            <a th:href="@{/myflight/edit/{id}(id=${flight.flightId})}">Edit</a>
+            |
+            <a th:href="@{/myflight/delete/{id}(id=${flight.flightId})}"
+               onclick="return confirm('Are you sure you want to delete this flight?');">Delete</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

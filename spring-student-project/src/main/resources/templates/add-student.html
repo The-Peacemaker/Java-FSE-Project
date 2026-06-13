@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title th:text="${student.studentId == 0} ? 'Add Student' : 'Edit Student'">Add Student</title>
+</head>
+<body>
+
+<h2 th:text="${student.studentId == 0} ? 'Add Student' : 'Edit Student'">Add Student</h2>
+
+<form th:action="@{/mystudent/save}"
+      th:object="${student}"
+      method="post">
+
+    Student Id:
+    <input type="number"
+           th:field="*{studentId}" readonly>
+    <br><br>
+
+    Student Name:
+    <input type="text"
+           th:field="*{studentName}">
+    <br><br>
+
+    Email:
+    <input type="text"
+           th:field="*{email}">
+    <br><br>
+
+    Course:
+    <input type="text"
+           th:field="*{course}">
+    <br><br>
+
+    <button type="submit">
+        Save
+    </button>
+
+</form>
+
+</body>
+</html>

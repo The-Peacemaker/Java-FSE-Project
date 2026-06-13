@@ -1,0 +1,30 @@
+# Maven
+**/target/
+*.jar
+*.war
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# Eclipse/STS
+**/.classpath
+**/.project
+**/.settings/
+**/.springBeans
+**/.sts4-cache
+**/.apt_generated
+**/.factorypath
+
+# IntelliJ
+**/.idea/
+*.iml
+*.iws
+*.ipr
+
+# VS Code
+**/.vscode/
+
+# System / OS
+.DS_Store
+Thumbs.db

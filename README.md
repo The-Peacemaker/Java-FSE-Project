@@ -1,22 +1,22 @@
 # Java Full Stack Engineering (FSE) - Spring Boot Showcase
 
-Welcome to the **Java Full Stack Engineering (FSE)** showcase repository! This repository hosts two foundational Spring Boot projects that demonstrate end-to-end full-stack web application development:
-1. **`spring-student-project`** (Port `8086`) — A Student Management System.
-2. **`spring-web-db`** (Port `8085`) — A Flight Booking & Reservation Management System.
+Welcome to the Java Full Stack Engineering (FSE) showcase repository. This repository hosts two foundational Spring Boot projects that demonstrate end-to-end full-stack web application development:
+1. **spring-student-project** (Port 8086) - A Student Management System.
+2. **spring-web-db** (Port 8085) - A Flight Booking and Reservation Management System.
 
 ---
 
-## 📓 Notion Learnings Notebook
-All key concepts, session notes, and architectural diagrams we compiled during this journey are documented in our Notion Notebook. You can view the live notebook below:
+## Notion Learnings Notebook
+All key concepts, session notes, and architectural diagrams compiled during this journey are documented in our Notion Notebook.
 
-<iframe src="https://benedict-chacko.notion.site/ebd//3727d1e402848077bbecdee427e246d0" width="100%" height="600" frameborder="0" allowfullscreen ></iframe>
+Because GitHub Markdown renderer strips out HTML `<iframe>` tags for security reasons, interactive embeds are not supported directly on GitHub. Please use the direct link below to view the interactive notebook:
 
-*Can't see the notebook above? [Click here to open it directly in Notion](https://benedict-chacko.notion.site/java-fse).*
+[**Open the Java FSE Notion Notebook**](https://benedict-chacko.notion.site/java-fse)
 
 ---
 
-## 🏗️ Project Architecture & Layered Structure
-Both projects strictly follow the industry-standard **3-Tier / Layered MVC Architecture**:
+## Project Architecture and Layered Structure
+Both projects strictly follow the industry-standard 3-Tier / Layered MVC Architecture:
 
 ```mermaid
 graph TD
@@ -26,12 +26,12 @@ graph TD
     DAO -.->|Populates| Bean[Bean / Entity Layer]
 ```
 
-### 1. **Bean (Entity/Model Layer)**
+### 1. Bean (Entity/Model Layer)
 Defines the structure of our database tables using Jakarta Persistence (JPA) annotations.
 * **Key Annotation Learnings:**
   * `@Entity`: Marks the Java class as a JPA entity map to a database table.
   * `@Table(name="...")`: Specifies the exact database table name. E.g., `@Table(name="students")` for Student and `@Table(name="flight")` for Flight.
-  * `@Id` & `@GeneratedValue`: Designates the primary key and configures the generation strategy (e.g., `GenerationType.IDENTITY` for auto-increment columns).
+  * `@Id` and `@GeneratedValue`: Designates the primary key and configures the generation strategy (e.g., `GenerationType.IDENTITY` for auto-increment columns).
   * `@Column`: Maps java fields to database columns.
 
 ```java
@@ -56,9 +56,9 @@ public class StudentBean {
 }
 ```
 
-### 2. **DAO (Data Access Object / Repository Layer)**
+### 2. DAO (Data Access Object / Repository Layer)
 Handles data persistence operations directly. By extending Spring Data JPA's `JpaRepository`, we completely eliminate boilerplate JDBC code and raw SQL queries.
-* **Key Learning:** *"No need to worry about writing queries... it has all in JpaRepository!"*
+* **Key Learning:** "No need to worry about writing queries... it has all in JpaRepository!"
 * By extending `JpaRepository<Entity, IdType>`, we get full CRUD functionalities (`save()`, `findById()`, `findAll()`, `existsById()`, `deleteById()`) out of the box.
 
 ```java
@@ -68,7 +68,7 @@ public interface StudentDao extends JpaRepository<StudentBean, Integer> {
 }
 ```
 
-### 3. **Controller Layer**
+### 3. Controller Layer
 We implemented two types of controllers to serve different frontend consumption patterns:
 
 #### **A. REST API Controllers (`@RestController`)**
@@ -122,7 +122,7 @@ public class MyStudentController {
 
 ---
 
-## 🎨 Presentation Layer (Thymeleaf Templates)
+## Presentation Layer (Thymeleaf Templates)
 Thymeleaf allows us to design natural HTML templates that dynamically populate data on the server side:
 * **`xmlns:th="http://www.thymeleaf.org"`**: Declares the Thymeleaf namespace in HTML.
 * **`th:text`**: Dynamically substitutes text inside elements. e.g., `th:text="${student.email}"`.
@@ -145,7 +145,7 @@ Thymeleaf allows us to design natural HTML templates that dynamically populate d
 
 ---
 
-## ⚙️ Configuration & Database Setup (`application.properties`)
+## Configuration & Database Setup (`application.properties`)
 Both projects utilize MySQL for data persistence, configured under identical backend database schemas but isolated port environments:
 
 ```ini
@@ -163,13 +163,13 @@ spring.datasource.password=root
 spring.jpa.hibernate.ddl-auto=update
 ```
 
-### 💡 Learnings on `ddl-auto=update`
+### Learnings on `ddl-auto=update`
 * Setting `ddl-auto=update` allows Hibernate to inspect the schema of database `vjcet` on startup.
-* It compares existing tables with classes annotated with `@Entity` and **automatically creates** missing tables or **updates** columns when fields change. This significantly speeds up rapid prototyping.
+* It compares existing tables with classes annotated with `@Entity` and automatically creates missing tables or updates columns when fields change. This significantly speeds up rapid prototyping.
 
 ---
 
-## 🚀 How to Run the Projects
+## How to Run the Projects
 1. Make sure you have a local **MySQL Server** running.
 2. Create the target schema named `vjcet` in your MySQL database:
    ```sql
